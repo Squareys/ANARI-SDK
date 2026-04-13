@@ -15,7 +15,7 @@ import numpy as np
 from anari import *
 
 # the plugin will attempt to use these anari library names
-librarynames = ['helide', 'visrtx', 'visgl']
+librarynames = ['filament', 'helide', 'visrtx', 'visgl']
 
 bl_info = {
     "name": "Custom ANARI renderer",
@@ -347,9 +347,9 @@ class ANARIRenderEngine(bpy.types.RenderEngine):
 
         self.set_array(mesh, 'vertex.position', ANARI_FLOAT32_VEC3, vertexcount, npvert)
 
-        normalcount = len(objmesh.loops)
+        normalcount = len(objmesh.corner_normals)
         npnormal = np.zeros([normalcount*3], dtype=np.float32)
-        objmesh.loops.foreach_get('normal', npnormal)
+        objmesh.corner_normals.foreach_get('vector', npnormal)
         if flatten:
             npnormal = npnormal.reshape((normalcount, 3))
             npnormal = npnormal[nploopindex]
